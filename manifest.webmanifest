@@ -1,0 +1,33 @@
+{
+ "id": "./",
+ "name": "Book & Go",
+ "short_name": "Book & Go",
+ "description": "Online booking for salons, studios, clinics and groomers, with a login for every client.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f8f4f0",
+ "theme_color": "#9b5a3a",
+ "categories": [
+  "business",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
