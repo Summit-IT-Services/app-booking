@@ -50,10 +50,10 @@
     const d = C().data(), E = C().esc; let st = { svc: null, staff: '', date: null, slot: null };
     const days = []; for (let i = 0, x = C().today(); days.length < 14 && i < 30; i++, x = C().addDays(x, 1)) if (openDay(x)) days.push(x);
     main.innerHTML = '<h1>Book an appointment</h1><p class="muted">' + E(C().org().name) + '</p>' +
-      '<h3>1 · Service</h3><div class="grid2" id="sv">' + d.services.map(s => '<button class="card pick" data-s="' + s.id + '"><b>' + E(s.name) + '</b><span class="muted small">' + s.mins + ' min · ' + (s.price ? C().money(s.price) : 'free') + '</span></button>').join('') + '</div>' +
-      '<h3>2 · With</h3><div class="row-gap" id="sf"><button class="chipbtn on" data-f="">Anyone available</button>' + d.staff.map(s => '<button class="chipbtn" data-f="' + s.id + '">' + E(s.name) + '</button>').join('') + '</div>' +
-      '<h3>3 · Day</h3><div class="days" id="dy">' + days.map(x => '<button data-d="' + x + '"><small>' + new Date(x + 'T12:00').toLocaleDateString('en-US', { weekday: 'short' }) + '</small><b>' + new Date(x + 'T12:00').getDate() + '</b></button>').join('') + '</div>' +
-      '<h3>4 · Time</h3><div id="tm" class="slots"><p class="muted small">Pick a service and day first.</p></div>' +
+      '<h3 class="stepq"><i>1</i>Service</h3><div class="grid2" id="sv">' + d.services.map(s => '<button class="card pick" data-s="' + s.id + '"><b>' + E(s.name) + '</b><span class="muted small">' + s.mins + ' min · ' + (s.price ? C().money(s.price) : 'free') + '</span></button>').join('') + '</div>' +
+      '<h3 class="stepq"><i>2</i>With</h3><div class="row-gap" id="sf"><button class="chipbtn on" data-f="">Anyone available</button>' + d.staff.map(s => '<button class="chipbtn" data-f="' + s.id + '">' + E(s.name) + '</button>').join('') + '</div>' +
+      '<h3 class="stepq"><i>3</i>Day</h3><div class="days" id="dy">' + days.map(x => '<button data-d="' + x + '"><small>' + new Date(x + 'T12:00').toLocaleDateString('en-US', { weekday: 'short' }) + '</small><b>' + new Date(x + 'T12:00').getDate() + '</b></button>').join('') + '</div>' +
+      '<h3 class="stepq"><i>4</i>Time</h3><div id="tm" class="slots"><p class="muted small">Pick a service and day first.</p></div>' +
       '<div class="card sticky" id="sum" hidden></div>';
     const draw = () => {
       main.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === st.svc));
